@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Reading Room — Pediatric Differentials by Image</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f1ede4;        /* warm atlas paper */
+  --paper-2:#fbfaf5;      /* card surface */
+  --paper-3:#e7e2d6;      /* film-gray inset (sign chip) */
+  --ink:#23211a;          /* primary ink */
+  --ink-2:#56524a;        /* secondary */
+  --ink-3:#8d877a;        /* muted */
+  --line:#dbd5c6;         /* hairline */
+  --line-soft:#e6e1d4;
+  --garnet:#8a2e38;       /* the single accent — mechanism & emphasis */
+  --garnet-2:#a8565d;
+  --garnet-wash:rgba(138,46,56,.07);
+  --olive:#5c6b39;        /* drill: correct */
+  --olive-wash:rgba(92,107,57,.10);
+  --graphite:#36332b;     /* sign text */
+  --shadow:0 16px 34px -24px rgba(48,40,22,.45);
+  --r:13px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:
+    radial-gradient(120% 70% at 100% -5%, #f6f2ea 0%, rgba(246,242,234,0) 55%),
+    var(--paper);
+  color:var(--ink);
+  font-family:"Inter",system-ui,sans-serif;
+  font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;
+}
+.wrap{max-width:1140px;margin:0 auto;padding:24px 18px 80px}
+
+/* ---- step-wedge (signature radiographic calibration strip) ---- */
+.wedge{display:inline-flex;border:1px solid var(--ink);border-radius:3px;overflow:hidden}
+.wedge i{display:block}
+.wedge.lg i{width:8px;height:34px}
+.wedge.sm i{width:5px;height:16px}
+
+/* ---------- masthead ---------- */
+.mast{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 24px;
+  padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
+.title h1{font-family:"Newsreader",serif;font-weight:500;font-size:clamp(23px,5.5vw,33px);
+  margin:0;line-height:1;letter-spacing:-.01em}
+.title .sub{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--garnet);margin-top:7px}
+.mast .spacer{flex:1 1 30px}
+.method{font-size:12.5px;color:var(--ink-2);max-width:31ch;line-height:1.5}
+.method b{color:var(--ink);font-weight:600}
+
+/* ---------- controls ---------- */
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:20px}
+.seg{display:inline-flex;background:var(--paper-2);border:1px solid var(--line);
+  border-radius:11px;padding:3px}
+.seg button{appearance:none;border:0;background:transparent;color:var(--ink-3);
+  font-family:"Inter",sans-serif;font-weight:600;font-size:13.5px;
+  padding:7px 16px;border-radius:8px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.search{position:relative;flex:1 1 220px;min-width:0}
+.search input{width:100%;background:var(--paper-2);border:1px solid var(--line);
+  color:var(--ink);border-radius:10px;padding:9px 12px 9px 34px;font-size:14px;
+  font-family:"Inter",sans-serif}
+.search input::placeholder{color:var(--ink-3)}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);
+  width:15px;height:15px;stroke:var(--ink-3);fill:none;stroke-width:2}
+.toggle{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);
+  cursor:pointer;user-select:none;padding:6px 4px}
+.toggle input{accent-color:var(--garnet);width:16px;height:16px}
+.stat{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-2);
+  display:flex;gap:14px;align-items:center}
+.stat b{color:var(--garnet);font-weight:600}
+
+/* ---------- study layout ---------- */
+.study{display:grid;grid-template-columns:244px 1fr;gap:26px;align-items:start}
+.queue{position:sticky;top:14px;display:flex;flex-direction:column;gap:2px;
+  max-height:calc(100vh - 30px);overflow:auto;padding-right:4px}
+.q-label{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--ink-3);padding:4px 10px 9px}
+.q-item{display:flex;flex-direction:column;gap:2px;text-align:left;width:100%;
+  background:transparent;border:1px solid transparent;border-radius:10px;
+  padding:9px 11px;cursor:pointer;color:var(--ink-2);transition:background .15s,border-color .15s}
+.q-item:hover{background:var(--paper-2)}
+.q-item[aria-current="true"]{background:var(--paper-2);border-color:var(--line);color:var(--ink)}
+.q-item[aria-current="true"] .qn{color:var(--garnet)}
+.q-item .qn{font-family:"Newsreader",serif;font-weight:500;font-size:15px;line-height:1.18}
+.q-item .qc{font-size:10.5px;color:var(--ink-3);font-family:"IBM Plex Mono",monospace}
+
+.viewer{min-width:0}
+.pres-head .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:10.5px;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--garnet)}
+.pres-head h2{font-family:"Newsreader",serif;font-weight:500;
+  font-size:clamp(24px,5vw,32px);margin:4px 0 3px;letter-spacing:-.015em;line-height:1.08}
+.pres-head .scenario{color:var(--ink-2);font-size:15px;font-family:"Newsreader",serif;font-style:italic}
+.axis{background:var(--garnet-wash);border:1px solid var(--line);
+  border-left:3px solid var(--garnet);border-radius:0 11px 11px 0;
+  padding:13px 16px;margin:18px 0 24px;font-size:14px;color:var(--ink)}
+.axis b{color:var(--garnet);font-family:"IBM Plex Mono",monospace;font-weight:600;
+  display:block;font-size:10px;text-transform:uppercase;letter-spacing:.16em;margin-bottom:5px}
+
+/* ---------- film cards ---------- */
+.films{display:grid;gap:15px}
+.film{position:relative;background:var(--paper-2);border:1px solid var(--line);
+  border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.film .strip{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:14px 16px;cursor:pointer}
+.film .dx{font-family:"Newsreader",serif;font-weight:600;font-size:17px;letter-spacing:-.01em}
+.film .hint{font-size:12.5px;color:var(--ink-3);font-style:italic}
+.read-btn{flex:none;font-family:"IBM Plex Mono",monospace;font-size:10.5px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--garnet);
+  border:1px solid var(--garnet);background:transparent;
+  border-radius:7px;padding:6px 12px;cursor:pointer;white-space:nowrap;transition:opacity .15s}
+.film.lit .read-btn{color:var(--ink-3);border-color:var(--line);opacity:.7}
+.panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s ease}
+.film.lit .panel{grid-template-rows:1fr}
+.panel-in{overflow:hidden;min-height:0}
+.panel-pad{padding:2px 16px 16px;border-top:1px solid var(--line-soft)}
+.sign{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14px;
+  letter-spacing:.03em;color:var(--graphite);background:var(--paper-3);
+  border:1px solid var(--line);border-radius:8px;padding:10px 13px;margin:15px 0 14px;
+  display:flex;gap:10px;align-items:baseline}
+.sign .tag{font-size:9px;letter-spacing:.16em;color:var(--garnet);flex:none}
+.row{margin:11px 0}
+.row .k{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--ink-3);margin-bottom:3px}
+.row .v{font-size:14.5px;line-height:1.56;color:var(--ink)}
+.row.why{background:var(--garnet-wash);border-left:3px solid var(--garnet);
+  border-radius:0 8px 8px 0;padding:10px 14px;margin-left:-2px}
+.row.why .k{color:var(--garnet)}
+.row.disc .k{color:var(--ink-2)}
+.conf{display:flex;gap:8px;margin-top:16px;padding-top:13px;border-top:1px dashed var(--line)}
+.conf span{font-size:10px;color:var(--ink-3);font-family:"IBM Plex Mono",monospace;
+  align-self:center;letter-spacing:.12em;margin-right:2px}
+.conf button{appearance:none;border:1px solid var(--line);background:transparent;
+  color:var(--ink-2);font-size:12.5px;border-radius:7px;padding:5px 13px;cursor:pointer;
+  font-family:"Inter",sans-serif}
+.conf button.know[aria-pressed="true"]{border-color:var(--olive);color:var(--olive);background:var(--olive-wash)}
+.conf button.shaky[aria-pressed="true"]{border-color:var(--garnet);color:var(--garnet);background:var(--garnet-wash)}
+.film.tag-shaky{border-left:3px solid var(--garnet)}
+.film.tag-know{border-left:3px solid var(--olive)}
+
+/* ---------- contrasts ---------- */
+.contrasts{margin-top:28px}
+.contrasts h3{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:11px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);margin:0 0 13px;
+  display:flex;align-items:center;gap:10px}
+.contrast{background:var(--paper-2);border:1px solid var(--line);border-radius:11px;
+  padding:13px 16px;margin-bottom:10px}
+.contrast .pair{font-family:"Newsreader",serif;font-style:italic;font-size:15px;
+  color:var(--garnet);font-weight:600;margin-bottom:5px}
+.contrast .key{font-size:14px;color:var(--ink);line-height:1.5}
+
+/* ---------- drill ---------- */
+.drill{max-width:640px;margin:0 auto}
+.drill-top{display:flex;justify-content:space-between;align-items:center;
+  font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-2);margin-bottom:16px}
+.drill-top .score b{color:var(--ink)}
+.drill-top .streak b{color:var(--garnet)}
+.qcard{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r);
+  padding:22px 20px;box-shadow:var(--shadow)}
+.qcard .ask{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--garnet);margin-bottom:9px}
+.qcard .stem{font-family:"Newsreader",serif;font-size:21px;font-weight:500;
+  line-height:1.32;margin-bottom:7px;letter-spacing:-.01em}
+.qcard .ctx{font-size:13px;color:var(--ink-3);font-style:italic;margin-bottom:18px}
+.opts{display:grid;gap:9px}
+.opt{appearance:none;text-align:left;background:var(--paper);border:1px solid var(--line);
+  color:var(--ink);border-radius:10px;padding:12px 14px;cursor:pointer;font-size:15px;
+  font-family:"Inter",sans-serif;transition:border-color .12s,background .12s}
+.opt:hover:not(:disabled){border-color:var(--garnet);background:var(--paper-2)}
+.opt:disabled{cursor:default}
+.opt.correct{border-color:var(--olive);background:var(--olive-wash)}
+.opt.wrong{border-color:var(--garnet);background:var(--garnet-wash)}
+.opt .mark{float:right;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.05em}
+.opt.correct .mark{color:var(--olive)}
+.opt.wrong .mark{color:var(--garnet)}
+.explain{margin-top:16px;border-top:1px solid var(--line);padding-top:15px;display:none}
+.explain.show{display:block;animation:fade .3s ease}
+.explain .why{background:var(--garnet-wash);border-left:3px solid var(--garnet);
+  border-radius:0 8px 8px 0;padding:10px 14px;font-size:14px;color:var(--ink)}
+.explain .why .k{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--garnet);margin-bottom:4px}
+.explain .where{font-size:12px;color:var(--ink-3);margin-top:10px;font-family:"IBM Plex Mono",monospace}
+.next-q{margin-top:16px;width:100%;appearance:none;border:0;cursor:pointer;
+  background:var(--ink);color:var(--paper);border-radius:10px;padding:13px;
+  font-family:"Inter",sans-serif;font-weight:600;font-size:15px}
+.next-q:hover{background:#2f2c23}
+.drill-empty{text-align:center;color:var(--ink-3);padding:40px 20px}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.empty{color:var(--ink-3);padding:30px 4px;font-style:italic}
+
+/* ---------- responsive ---------- */
+@media (max-width:780px){
+  .study{grid-template-columns:1fr;gap:14px}
+  .queue{position:static;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;
+    max-height:none;gap:8px;padding:2px 2px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  .q-label{display:none}
+  .q-item{flex:0 0 auto;min-width:160px}
+  .q-item[aria-current="true"]{border-color:var(--garnet)}
+  .method{display:none}
+  .mast{align-items:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+}
+:focus-visible{outline:2px solid var(--garnet);outline-offset:2px;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <div class="brand">
+      <span class="wedge lg" id="wedge-lg" aria-hidden="true"></span>
+      <div class="title">
+        <h1>The Reading Room</h1>
+        <div class="sub">Pediatric differentials &middot; by image</div>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <p class="method">Built to <b>retrieve before you reveal</b>, anchor each sign to its <b>mechanism</b>, and train the <b>discriminations</b> look-alikes hinge on.</p>
+  </header>
+
+  <div class="controls">
+    <div class="seg" role="tablist" aria-label="Mode">
+      <button id="mode-study" role="tab" aria-pressed="true">Study</button>
+      <button id="mode-drill" role="tab" aria-pressed="false">Drill</button>
+    </div>
+    <label class="search" id="search-wrap">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+      <input id="search" type="search" placeholder="Search a sign or diagnosis…" autocomplete="off" aria-label="Search">
+    </label>
+    <label class="toggle" id="shaky-wrap"><input type="checkbox" id="shaky-only"> Focus shaky only</label>
+    <div class="stat" id="stat"></div>
+  </div>
+
+  <main id="study" class="study"></main>
+  <section id="drill" class="drill" hidden></section>
+</div>
+
+<script>
+const DATA = {
+  "systems": [
+    {
+      "id": "neo-resp",
+      "name": "Neonatal respiratory distress",
+      "presentation": "Newborn, tachypnea / grunting / retractions",
+      "axis": "Sort by gestational age, timing of onset, and lung volume. The single most discriminating film finding is whether the lungs are LOW volume (collapse) or HIGH volume (air-trapping / retained fluid).",
+      "entities": [
+        {
+          "dx": "Respiratory distress syndrome (surfactant deficiency)",
+          "sign": "GROUND-GLASS + AIR BRONCHOGRAMS",
+          "see": "Diffuse, symmetric fine granular (ground-glass) opacification with air bronchograms; LOW lung volumes, bell-shaped chest.",
+          "why": "No surfactant -> alveolar surface tension is unopposed -> diffuse microatelectasis. The collapsed alveoli are dense and uniform; air-filled bronchi stand out as dark branching lines against them (air bronchograms).",
+          "discriminator": "Preterm + LOW volumes + uniform granularity. (TTN is the term mimic but is HYPERinflated.)",
+          "next": "Clinical; rapid improvement after exogenous surfactant supports it."
+        },
+        {
+          "dx": "Transient tachypnea of the newborn (retained fetal lung fluid)",
+          "sign": "WET LUNG / FLUID IN THE FISSURES",
+          "see": "Hyperinflation, prominent perihilar streaky vascular markings, fluid tracking in the interlobar fissures, small pleural effusions.",
+          "why": "Delayed clearance of fetal alveolar fluid (classically term / late-preterm, C-section without labor) -> fluid sits in interstitium and lymphatics.",
+          "discriminator": "Term baby, HYPERinflated, fissural fluid, and it RESOLVES in 24-72 h. Mirror image of RDS volumes.",
+          "next": "Supportive; the time course is the confirmation."
+        },
+        {
+          "dx": "Meconium aspiration syndrome",
+          "sign": "PATCHY ROPY INFILTRATES + HYPERINFLATION",
+          "see": "Coarse, asymmetric patchy 'ropy' densities with areas of hyperinflation; high risk of pneumothorax.",
+          "why": "Meconium plugs airways -> ball-valve air-trapping (hyperinflation) plus chemical pneumonitis (patchy density). Term/post-term, meconium-stained fluid.",
+          "discriminator": "Term/post-term + meconium-stained context + coarse asymmetric pattern, unlike the uniform fine RDS pattern.",
+          "next": "Supportive; watch closely for pneumothorax."
+        },
+        {
+          "dx": "Congenital diaphragmatic hernia (Bochdalek)",
+          "sign": "BOWEL GAS IN THE CHEST",
+          "see": "Gas-filled bowel loops in a hemithorax (usually left), mediastinal shift away, a paucity of gas in the abdomen, NG tube tip curling up into the chest.",
+          "why": "Failure of the pleuroperitoneal canal to close -> abdominal viscera herniate into the thorax and compress developing lung (pulmonary hypoplasia).",
+          "discriminator": "It is not really a 'lung' pattern at all - recognize gut where lung should be and an under-filled abdomen.",
+          "next": "Prenatal US / postnatal CXR with NG tube; surgical, after stabilizing pulmonary hypertension."
+        }
+      ],
+      "contrasts": [
+        {"pair": "RDS vs TTN", "key": "Volume is the tell: RDS = LOW volume, granular, preterm; TTN = HIGH volume, fissural fluid, term, resolves in days."}
+      ]
+    },
+    {
+      "id": "stridor",
+      "name": "Stridor / upper airway",
+      "presentation": "Child with noisy breathing / stridor",
+      "axis": "Sort by acute-and-febrile vs not, and by the level of the airway. A LATERAL neck shows the supraglottis and prevertebral space; an AP neck shows the subglottic column.",
+      "entities": [
+        {
+          "dx": "Croup (viral laryngotracheitis)",
+          "sign": "STEEPLE SIGN",
+          "see": "AP neck: tapered subglottic narrowing - a pencil-point / church-spire silhouette, loss of the normal squared 'shoulders' of the subglottis.",
+          "why": "Subglottic mucosal edema narrows the air column symmetrically; because the cricoid is a complete ring, swelling there pinches the column into a steeple.",
+          "discriminator": "6 mo-3 y, barky cough, low-grade fever, NOT toxic. AP film, subglottic.",
+          "next": "Clinical diagnosis; film only if atypical. Steroids +/- nebulized epinephrine."
+        },
+        {
+          "dx": "Epiglottitis",
+          "sign": "THUMBPRINT SIGN",
+          "see": "Lateral neck: rounded, swollen epiglottis like a thumb projecting up; thickened aryepiglottic folds.",
+          "why": "Edema of the epiglottis (classically H. influenzae type b) balloons it into a thumb shape.",
+          "discriminator": "Toxic, drooling, tripod posture, muffled 'hot-potato' voice, rapid onset. Do NOT agitate or instrument the airway.",
+          "next": "Secure the airway in a controlled setting (OR) first; imaging must never delay airway management."
+        },
+        {
+          "dx": "Retropharyngeal abscess",
+          "sign": "WIDENED PREVERTEBRAL SOFT TISSUE",
+          "see": "Lateral neck: thickened prevertebral soft tissue (rule of thumb: > about half a vertebral body width at C2). Get a true lateral in extension.",
+          "why": "Pus collects in the retropharyngeal space and pushes the airway forward.",
+          "discriminator": "Neck pain/stiffness, refusal to extend neck, fever, may have torticollis. Crying/flexion can falsely widen the space - position matters.",
+          "next": "Contrast CT of the neck confirms and defines drainage."
+        },
+        {
+          "dx": "Airway foreign body",
+          "sign": "UNILATERAL AIR-TRAPPING",
+          "see": "Hyperinflation of the affected lung that fails to deflate on an expiratory or lateral-decubitus film; mediastinal shift away on expiration. Most aspirated objects are radiolucent.",
+          "why": "A partial bronchial obstruction acts as a ball-valve: air enters on inspiration but is trapped on expiration.",
+          "discriminator": "Sudden choking, often toddler; asymmetric breath sounds. Normal inspiratory film does NOT exclude it - get expiratory/decubitus views.",
+          "next": "Rigid bronchoscopy (diagnostic and therapeutic)."
+        }
+      ],
+      "contrasts": [
+        {"pair": "Croup vs epiglottitis", "key": "Croup = subglottic, AP film, steeple, well-ish child. Epiglottitis = supraglottic, lateral film, thumbprint, toxic/drooling. Different film, different level, different sick-ness."}
+      ]
+    },
+    {
+      "id": "neo-obstruction",
+      "name": "Neonatal bowel obstruction / bilious vomiting",
+      "presentation": "Neonate vomiting, +/- distension, +/- failed meconium passage",
+      "axis": "Bilious vomiting = obstruction distal to the ampulla until proven otherwise. Then sort by LEVEL (how many dilated bubbles), and whether meconium passed. Malrotation with volvulus is the can't-miss surgical emergency.",
+      "entities": [
+        {
+          "dx": "Duodenal atresia",
+          "sign": "DOUBLE BUBBLE",
+          "see": "Two gas-filled bubbles (distended stomach + proximal duodenum) with a GASLESS distal abdomen.",
+          "why": "Failure of duodenal recanalization -> complete proximal obstruction; gas distends the two segments above the block and none gets past.",
+          "discriminator": "Gasless distally = complete atresia. Association with Down syndrome. Bilious if block is post-ampullary.",
+          "next": "Plain film is often enough; the gasless distal abdomen distinguishes it from malrotation."
+        },
+        {
+          "dx": "Malrotation with midgut volvulus",
+          "sign": "CORKSCREW DUODENUM / WHIRLPOOL",
+          "see": "Upper GI (gold standard): the duodenum spirals as a corkscrew and the duodenojejunal junction sits to the RIGHT of midline / abnormally low. US: 'whirlpool' of SMV wrapping around SMA; inverted SMA-SMV position.",
+          "why": "A narrow mesenteric base lets the midgut twist around the SMA -> obstruction + vascular compromise (bowel ischemia).",
+          "discriminator": "THE emergency. Bilious vomiting in a neonate is malrotation until UGI proves otherwise; a non-distended abdomen does not reassure.",
+          "next": "Urgent upper GI series; emergent Ladd procedure if volvulus."
+        },
+        {
+          "dx": "Jejunoileal atresia",
+          "sign": "TRIPLE BUBBLE / MULTIPLE DILATED LOOPS",
+          "see": "Several dilated loops with air-fluid levels (the more distal the block, the more loops); contrast enema may show a microcolon (unused distal colon).",
+          "why": "In-utero vascular accident to a bowel segment -> atretic segment; gas distends everything proximal to it.",
+          "discriminator": "More bubbles = more distal block. Microcolon from disuse distal to the atresia.",
+          "next": "Contrast enema to map level; surgical."
+        },
+        {
+          "dx": "Hirschsprung disease",
+          "sign": "TRANSITION ZONE",
+          "see": "Contrast enema: a funnel-shaped transition from a narrow distal (aganglionic) segment to a dilated proximal colon; rectosigmoid ratio < 1; retained contrast on delayed films.",
+          "why": "Failure of neural crest ganglion-cell migration -> the distal aganglionic segment cannot relax, so it stays narrow while normal bowel proximally dilates.",
+          "discriminator": "Failure to pass meconium in first 48 h, then distension. The narrow segment is the abnormal one.",
+          "next": "Contrast enema suggests it; rectal suction biopsy (absent ganglion cells) confirms."
+        },
+        {
+          "dx": "Meconium ileus (cystic fibrosis)",
+          "sign": "SOAP-BUBBLE / MICROCOLON",
+          "see": "Bubbly 'soap-bubble' or ground-glass gas pattern in the right lower quadrant (meconium mixed with gas); dilated loops; contrast enema shows a microcolon with inspissated pellets.",
+          "why": "Abnormally thick meconium (defective CFTR -> dehydrated secretions) plugs the distal ileum.",
+          "discriminator": "Microcolon + RLQ soap-bubble; think cystic fibrosis. Few air-fluid levels because meconium is too viscous to layer.",
+          "next": "Gastrografin enema can be diagnostic AND therapeutic; sweat test / CFTR testing."
+        },
+        {
+          "dx": "Necrotizing enterocolitis",
+          "sign": "PNEUMATOSIS INTESTINALIS",
+          "see": "Bubbly or linear 'train-track' gas WITHIN the bowel wall (pneumatosis); branching lucencies over the liver = portal venous gas; free air ('football sign', Rigler sign) = perforation.",
+          "why": "Mucosal ischemia + bacterial invasion of the wall -> gas-forming organisms produce intramural gas, which can track to the portal system.",
+          "discriminator": "Premature infant after feeds, with distension, bloody stools. Intramural gas is the defining film finding; portal gas and free air mark worsening.",
+          "next": "Serial abdominal films; free air = surgical."
+        }
+      ],
+      "contrasts": [
+        {"pair": "Double vs triple+ bubble", "key": "Count the bubbles to localize: 2 = duodenal atresia (gasless beyond); 3+ / many loops = more distal jejunoileal atresia."},
+        {"pair": "Bilious vomiting first move", "key": "Any bilious vomiting neonate -> rule out malrotation/volvulus with an upper GI series. Do not wait."}
+      ]
+    },
+    {
+      "id": "pylorus",
+      "name": "Non-bilious projectile vomiting",
+      "presentation": "3-6 week-old, projectile NON-bilious vomiting, hungry after",
+      "axis": "Non-bilious means the block is proximal to the ampulla (gastric outlet). The age window and the palpable 'olive' point at the pylorus.",
+      "entities": [
+        {
+          "dx": "Hypertrophic pyloric stenosis",
+          "sign": "STRING SIGN / TARGET ON US",
+          "see": "Ultrasound (first-line): elongated pyloric channel (~>14-16 mm) with a thick muscular wall (~>3-4 mm); cross-section is a 'target'. Upper GI: a thin 'string sign' of contrast through the channel, plus a 'shoulder' of muscle indenting the antrum.",
+          "why": "Pyloric smooth-muscle hypertrophy narrows the gastric outlet; only a sliver of contrast squeezes through (string), and the bulky muscle indents the lumen (shoulder/target).",
+          "discriminator": "Firstborn male, 3-6 wk, palpable olive, hypochloremic hypokalemic metabolic alkalosis. NON-bilious (block is pre-ampullary).",
+          "next": "Ultrasound confirms; correct electrolytes/alkalosis BEFORE pyloromyotomy."
+        }
+      ],
+      "contrasts": [
+        {"pair": "Bilious vs non-bilious", "key": "Bile presence localizes the block relative to the ampulla: NON-bilious -> gastric outlet (pyloric stenosis); bilious -> distal -> think malrotation/atresia."}
+      ]
+    },
+    {
+      "id": "acute-abdomen",
+      "name": "Acute abdomen (intussusception / appendicitis)",
+      "presentation": "Older infant/child with colicky pain, +/- vomiting, +/- bloody stool",
+      "axis": "Sort by age and pain pattern. Intermittent colic + currant-jelly stool in a toddler vs migratory RLQ pain in an older child.",
+      "entities": [
+        {
+          "dx": "Intussusception",
+          "sign": "TARGET / DONUT (US) + COILED SPRING (enema)",
+          "see": "Ultrasound: concentric rings ('target'/'donut') on cross-section, 'pseudokidney' on long axis. Enema: a 'meniscus'/crescent of the leading edge and a 'coiled-spring' mucosal pattern.",
+          "why": "Proximal bowel telescopes into distal bowel, dragging its mesentery; the layered walls create the concentric ring appearance.",
+          "discriminator": "6 mo-3 y, intermittent colic with legs drawn up, sausage-shaped mass, currant-jelly stool (late). In older kids look for a lead point (Meckel, lymphoma, HSP).",
+          "next": "Air or contrast enema is BOTH diagnostic and therapeutic (reduction), if no perforation/peritonitis."
+        },
+        {
+          "dx": "Appendicitis",
+          "sign": "NONCOMPRESSIBLE >6 mm TUBE / APPENDICOLITH",
+          "see": "Ultrasound (first-line in kids): a noncompressible, blind-ending tubular structure > 6 mm, possibly with an appendicolith and surrounding fat echogenicity. CT: wall thickening, periappendiceal fat stranding, appendicolith.",
+          "why": "Luminal obstruction (often a fecalith) -> distension, wall inflammation, and a fixed, noncompressible appendix.",
+          "discriminator": "Periumbilical pain migrating to RLQ, anorexia, fever. US preferred first to spare radiation.",
+          "next": "US first; CT/MRI if equivocal; surgical."
+        }
+      ],
+      "contrasts": [
+        {"pair": "Target sign location", "key": "'Target' appears in two places - the pyloric muscle in cross-section AND the intussusceptum. Anchor it to the clinical age/story, not the word alone."}
+      ]
+    },
+    {
+      "id": "abd-mass",
+      "name": "Abdominal mass (Wilms vs neuroblastoma)",
+      "presentation": "Young child with a palpable flank/abdominal mass",
+      "axis": "The whole differential turns on three film behaviors: does it CROSS midline, does it ENCASE vessels, and does it CALCIFY. Wilms displaces; neuroblastoma crosses and encases.",
+      "entities": [
+        {
+          "dx": "Wilms tumor (nephroblastoma)",
+          "sign": "CLAW SIGN (intrarenal origin)",
+          "see": "A large mass arising FROM the kidney - normal renal parenchyma 'claws' around it; distorts/splays the collecting system. Calcification uncommon; usually respects the midline.",
+          "why": "It originates within the kidney, so residual renal tissue forms a beak/claw at the interface, proving intrarenal origin.",
+          "discriminator": "2-5 y, well-appearing child, claw sign, rarely crosses midline, rarely calcifies. Associations: WAGR, Beckwith-Wiedemann.",
+          "next": "US then CT/MRI for staging; check the other kidney and IVC for tumor thrombus."
+        },
+        {
+          "dx": "Neuroblastoma",
+          "sign": "CROSSES MIDLINE + ENCASES + CALCIFIES",
+          "see": "Adrenal/paraspinal mass that crosses the midline, ENCASES (rather than displaces) the aorta/IVC, and shows stippled calcification (~85%); displaces the kidney inferolaterally ('drooping lily').",
+          "why": "Arises from sympathetic chain/adrenal medulla (neural crest); infiltrative behavior surrounds vessels, and necrosis/maturation produce calcification.",
+          "discriminator": "< 2 y, often ill child, encasement + midline crossing + calcification. Orbital mets -> 'raccoon eyes'; MIBG-avid; elevated urine catecholamines (VMA/HVA).",
+          "next": "CT/MRI + MIBG scan; urine catecholamines; biopsy/staging."
+        }
+      ],
+      "contrasts": [
+        {"pair": "Wilms vs neuroblastoma", "key": "Displaces vs encases is the cleanest split: Wilms pushes structures aside (and is intrarenal, claw sign); neuroblastoma wraps around vessels, crosses midline, and calcifies."}
+      ]
+    },
+    {
+      "id": "limp",
+      "name": "Limp / hip pain",
+      "presentation": "Child or adolescent with limp or hip/knee pain",
+      "axis": "Age is the master discriminator: newborn/infant -> DDH; ~4-8 y -> Perthes; obese adolescent -> SCFE. Always exclude septic arthritis (an emergency) in any acutely painful, febrile hip.",
+      "entities": [
+        {
+          "dx": "Developmental dysplasia of the hip (DDH)",
+          "sign": "SHENTON LINE BREAK / ABNORMAL ALPHA ANGLE",
+          "see": "Before femoral-head ossification (~< 4-6 mo): ultrasound, alpha angle < 60 degrees. Later: X-ray with a disrupted Shenton line, increased acetabular index, and the femoral head in the wrong Hilgenreiner/Perkin quadrant.",
+          "why": "A shallow acetabulum / lax capsule lets the femoral head ride up and out, breaking the normally smooth Shenton arc.",
+          "discriminator": "Newborn-infant; Ortolani/Barlow positive; breech and family history are risk factors. Use US early because the head is not yet ossified.",
+          "next": "US in young infants, X-ray once ossified; Pavlik harness."
+        },
+        {
+          "dx": "Legg-Calve-Perthes disease",
+          "sign": "CRESCENT SIGN / FRAGMENTATION",
+          "see": "Subchondral lucent crescent, then increased density, flattening, and fragmentation of the femoral head.",
+          "why": "Idiopathic avascular necrosis of the femoral head -> subchondral microfracture (crescent), collapse, and fragmentation as it revascularizes.",
+          "discriminator": "~4-8 y, more often boys; insidious painless limp or knee pain. Compare both hips.",
+          "next": "X-ray (frog-leg view); MRI for early disease; containment management."
+        },
+        {
+          "dx": "Slipped capital femoral epiphysis (SCFE)",
+          "sign": "KLEIN LINE FAILS / ICE-CREAM OFF THE CONE",
+          "see": "The capital epiphysis slips posteromedially - like ice cream slipping off the cone; a line along the superior femoral neck (Klein line) fails to intersect the epiphysis. The frog-leg lateral is most sensitive.",
+          "why": "Shear through a weakened physis displaces the epiphysis relative to the metaphysis.",
+          "discriminator": "Obese adolescent; hip OR referred knee pain, externally rotated leg. Get a frog-leg lateral - subtle slips hide on AP.",
+          "next": "X-ray (AP + frog-leg); urgent surgical pinning; make the child non-weight-bearing."
+        },
+        {
+          "dx": "Septic arthritis (must-exclude)",
+          "sign": "JOINT EFFUSION + SYSTEMIC SIGNS",
+          "see": "Ultrasound shows a joint effusion; X-ray may be normal early or show joint-space widening.",
+          "why": "Infection in the joint -> purulent effusion; cartilage can be destroyed within days.",
+          "discriminator": "Fever, refusal to bear weight, elevated ESR/CRP/WBC (Kocher criteria) separate it from transient synovitis.",
+          "next": "Urgent ultrasound-guided aspiration; surgical washout - this is time-critical."
+        }
+      ],
+      "contrasts": [
+        {"pair": "Perthes vs SCFE", "key": "Age and habitus: Perthes is the younger child (~4-8 y) with AVN/fragmentation; SCFE is the obese adolescent with a slipped epiphysis (Klein line/frog-leg)."}
+      ]
+    },
+    {
+      "id": "bone-tumor",
+      "name": "Aggressive bone lesion",
+      "presentation": "Adolescent/child with bone pain +/- mass",
+      "axis": "Read the LOCATION in the bone and the PERIOSTEAL reaction. Metaphysis + sunburst = osteosarcoma; diaphysis + onion-skin = Ewing.",
+      "entities": [
+        {
+          "dx": "Osteosarcoma",
+          "sign": "SUNBURST + CODMAN TRIANGLE",
+          "see": "Metaphysis of a long bone (distal femur / proximal tibia): mixed lytic-sclerotic lesion with spiculated 'sunburst' new bone and a Codman triangle (lifted periosteum) and a soft-tissue mass.",
+          "why": "The tumor grows so fast that the periosteum cannot keep pace - it lifts (Codman triangle) and lays down bone perpendicular to the cortex (sunburst).",
+          "discriminator": "Adolescent growth spurt; metaphyseal, around the knee. Sunburst = the aggressive radiating pattern.",
+          "next": "X-ray then MRI of whole bone; chest CT for mets; biopsy."
+        },
+        {
+          "dx": "Ewing sarcoma",
+          "sign": "ONION-SKIN PERIOSTEUM",
+          "see": "Diaphysis (or flat bones/pelvis): permeative 'moth-eaten' lysis with laminated 'onion-skin' periosteal reaction and a large soft-tissue mass.",
+          "why": "Repeated waves of periosteal elevation lay down concentric lamellae (onion skin); the tumor permeates marrow producing moth-eaten lysis.",
+          "discriminator": "Younger child; DIAPHYSEAL; may have fever/elevated inflammatory markers mimicking infection.",
+          "next": "MRI + biopsy; stage with chest CT/bone marrow/PET."
+        }
+      ],
+      "contrasts": [
+        {"pair": "Sunburst vs onion-skin", "key": "Both are aggressive periosteal reactions; the geometry differs - sunburst radiates outward (osteosarcoma, metaphysis), onion-skin layers parallel (Ewing, diaphysis)."}
+      ]
+    },
+    {
+      "id": "metabolic-bone",
+      "name": "Metabolic / nutritional bone",
+      "presentation": "Bowing, delayed milestones, or bony tenderness",
+      "axis": "Look at the growth plate (physis/metaphysis). Defective mineralization shows up first where bone is growing fastest.",
+      "entities": [
+        {
+          "dx": "Rickets",
+          "sign": "CUPPING + FRAYING + WIDENED PHYSIS",
+          "see": "Metaphyseal cupping and frayed/'paintbrush' margins, widened growth plates, bowing of long bones, and a 'rachitic rosary' at the costochondral junctions.",
+          "why": "Defective mineralization of the growth-plate matrix -> the metaphysis flares and frays because unmineralized osteoid accumulates.",
+          "discriminator": "Look at the metaphysis/physis specifically; widened, cupped, frayed. Vitamin D deficiency context.",
+          "next": "X-ray of wrist/knee; vitamin D, calcium, phosphate, ALP, PTH."
+        }
+      ],
+      "contrasts": [
+        {"pair": "Where to look", "key": "Metabolic bone disease announces itself at the metaphysis and physis - the fastest-growing, most metabolically active region."}
+      ]
+    },
+    {
+      "id": "nat",
+      "name": "Non-accidental trauma (abuse)",
+      "presentation": "Injury inconsistent with history / developmental stage",
+      "axis": "Certain patterns are highly SPECIFIC for abuse. The job of imaging is to recognize specificity and to date/age injuries. A skeletal survey is mandatory under ~2 years.",
+      "entities": [
+        {
+          "dx": "Classic metaphyseal lesion (corner / bucket-handle)",
+          "sign": "CORNER / BUCKET-HANDLE FRACTURE",
+          "see": "Small avulsed fragments at the metaphyseal corners ('corner' fracture); seen tangentially they look like a 'bucket handle'.",
+          "why": "Shearing/twisting/pulling forces avulse a thin disc of metaphyseal bone - mechanisms that do not occur in normal handling.",
+          "discriminator": "Highly specific for abuse. Very different mechanism from accidental long-bone fractures.",
+          "next": "Full skeletal survey; mandatory child-protection referral."
+        },
+        {
+          "dx": "Posterior rib fractures",
+          "sign": "POSTERIOR RIB FRACTURES (esp. multiple, healing)",
+          "see": "Fractures near the rib heads/posterior arc, often multiple and at different healing stages; callus on follow-up.",
+          "why": "Anteroposterior squeezing of the chest levers the posterior ribs over the transverse processes.",
+          "discriminator": "Highly specific; fractures of differing ages signal repeated injury.",
+          "next": "Skeletal survey + repeat in ~2 weeks to reveal healing fractures; protection referral."
+        },
+        {
+          "dx": "Abusive head trauma",
+          "sign": "SUBDURAL HEMORRHAGE (interhemispheric)",
+          "see": "Subdural blood, classically along the interhemispheric falx, often of differing ages; may have associated retinal hemorrhages clinically.",
+          "why": "Acceleration-deceleration / shaking shears bridging veins -> subdural bleeding.",
+          "discriminator": "Subdural (crosses sutures, crescentic) rather than epidural; mismatched history.",
+          "next": "CT then MRI; ophthalmology for retinal hemorrhages; protection referral."
+        }
+      ],
+      "contrasts": [
+        {"pair": "Specific vs nonspecific", "key": "Metaphyseal corner fractures, posterior rib fractures, and fractures of differing ages are HIGH-specificity abuse patterns; a single long-bone fracture in a mobile toddler is nonspecific."}
+      ]
+    },
+    {
+      "id": "posterior-fossa",
+      "name": "Posterior fossa tumor",
+      "presentation": "Morning headache + vomiting + ataxia (raised ICP)",
+      "axis": "Most childhood brain tumors are infratentorial. Sort by exact location (vermis/midline vs hemisphere vs 4th ventricle vs brainstem) and enhancement pattern.",
+      "entities": [
+        {
+          "dx": "Medulloblastoma",
+          "sign": "MIDLINE 4th-VENTRICLE MASS (drop mets)",
+          "see": "Hyperdense midline cerebellar/vermian mass filling the 4th ventricle -> obstructive hydrocephalus; can seed CSF ('drop metastases') so image the whole spine.",
+          "why": "Arises in the cerebellar vermis (midline) and grows into the 4th ventricle, blocking CSF flow.",
+          "discriminator": "Youngest peak, MIDLINE, dense, CSF seeding. Image the entire neuraxis.",
+          "next": "MRI brain + whole spine; CSF cytology; resection + adjuvant therapy."
+        },
+        {
+          "dx": "Pilocytic astrocytoma",
+          "sign": "CYST WITH ENHANCING MURAL NODULE",
+          "see": "Cerebellar HEMISPHERE: a cystic mass with a brightly enhancing mural nodule.",
+          "why": "Slow-growing low-grade glioma forms a cyst with a discrete solid enhancing nodule.",
+          "discriminator": "Hemispheric (off-midline), cyst-plus-nodule, BEST prognosis of the group.",
+          "next": "MRI; surgical resection is often curative."
+        },
+        {
+          "dx": "Ependymoma",
+          "sign": "PLASTIC 4th-VENTRICLE TUMOR",
+          "see": "4th-ventricle mass that extrudes through the foramina (of Luschka/Magendie) like toothpaste - a 'plastic' tumor.",
+          "why": "Arises from ependymal lining of the 4th ventricle and molds through its outlets.",
+          "discriminator": "Squeezing through the ventricular foramina is the signature behavior.",
+          "next": "MRI brain + spine; maximal safe resection."
+        },
+        {
+          "dx": "Brainstem (diffuse intrinsic pontine) glioma",
+          "sign": "EXPANDED PONS",
+          "see": "Diffuse expansion of the pons engulfing the basilar artery; little enhancement.",
+          "why": "Infiltrative glioma swells the pons without forming a discrete mass.",
+          "discriminator": "Multiple cranial-nerve palsies + long-tract signs; poor prognosis.",
+          "next": "MRI is usually diagnostic; biopsy selective."
+        }
+      ],
+      "contrasts": [
+        {"pair": "Medulloblastoma vs pilocytic", "key": "Midline + dense + 4th ventricle + CSF seeding = medulloblastoma (worse). Hemispheric + cyst-with-nodule = pilocytic astrocytoma (best)."}
+      ]
+    },
+    {
+      "id": "chd",
+      "name": "Congenital heart disease (CXR silhouette)",
+      "presentation": "Cyanotic neonate / murmur, abnormal heart shadow",
+      "axis": "Classic plain-film silhouettes are pattern-recognition shortcuts; pair the shape with cyanotic vs acyanotic physiology and vascularity.",
+      "entities": [
+        {
+          "dx": "Tetralogy of Fallot",
+          "sign": "BOOT-SHAPED HEART",
+          "see": "Upturned cardiac apex with a concave (absent) main pulmonary artery segment - the 'coeur en sabot' boot.",
+          "why": "Right-ventricular hypertrophy lifts the apex up and off the diaphragm; the small/obstructed pulmonary outflow makes the PA segment concave.",
+          "discriminator": "Cyanotic; 'tet spells'. Decreased pulmonary vascularity.",
+          "next": "Echocardiography confirms the four components."
+        },
+        {
+          "dx": "Transposition of the great arteries",
+          "sign": "EGG ON A STRING",
+          "see": "Oval/egg-shaped heart on a narrow superior mediastinum ('string'), with increased pulmonary vascularity.",
+          "why": "The aorta sits directly in front of the pulmonary artery, so the great vessels overlap and the mediastinal pedicle looks narrow.",
+          "discriminator": "Cyanosis in the first day(s) of life; needs mixing (PDA/ASD).",
+          "next": "Echo; prostaglandin to keep the duct open; arterial switch."
+        },
+        {
+          "dx": "Total anomalous pulmonary venous return (supracardiac)",
+          "sign": "SNOWMAN / FIGURE-8",
+          "see": "A 'snowman' or figure-8 mediastinal silhouette (dilated vertical vein + SVC forming the head) with increased vascularity.",
+          "why": "Anomalous pulmonary veins drain via a dilated vertical vein into the SVC, widening the upper mediastinum into a snowman.",
+          "discriminator": "Snowman shape usually appears after some weeks; obstructed forms present early and very sick.",
+          "next": "Echo +/- CT; surgical rerouting."
+        },
+        {
+          "dx": "Coarctation of the aorta",
+          "sign": "RIB NOTCHING + FIGURE-3 SIGN",
+          "see": "Inferior rib notching (from dilated intercostal collaterals) and a '3' contour of the aortic knob at the coarctation site.",
+          "why": "Blood detours around the narrowing through intercostal arteries, which dilate and erode the rib undersurfaces; the indentation creates the figure-3.",
+          "discriminator": "Upper-extremity hypertension with weak/delayed femoral pulses; rib notching is usually a later finding.",
+          "next": "Echo/CT/MRI; repair (surgery or stent)."
+        }
+      ],
+      "contrasts": [
+        {"pair": "Boot vs egg vs snowman", "key": "Three silhouettes, three lesions: boot = TOF (RVH, low vascularity); egg-on-string = TGA (narrow pedicle); snowman = supracardiac TAPVR (wide pedicle)."}
+      ]
+    },
+    {
+      "id": "mediastinum",
+      "name": "Mediastinal mass",
+      "presentation": "Incidental wide mediastinum / cough / SVC symptoms",
+      "axis": "Localize to the COMPARTMENT (anterior vs posterior). Compartment narrows the differential more than anything else.",
+      "entities": [
+        {
+          "dx": "Anterior mediastinal mass (the 4 Ts)",
+          "sign": "ANTERIOR MASS, TRACHEAL COMPRESSION",
+          "see": "A mass filling the anterior mediastinum, possibly narrowing the trachea; the most common malignant cause in children is T-cell lymphoblastic lymphoma/leukemia. Differential = the 4 Ts: T-cell lymphoma, Teratoma/germ cell, Thymic, Thyroid.",
+          "why": "Lymphoid and thymic tissue (and germ-cell rests) populate the anterior mediastinum.",
+          "discriminator": "Anterior compartment + airway/SVC effects; teratomas may show fat/calcium.",
+          "next": "CT chest; beware airway/SVC compromise with sedation - assess airway BEFORE anesthesia."
+        },
+        {
+          "dx": "Posterior mediastinal mass (neurogenic)",
+          "sign": "POSTERIOR MASS + RIB/FORAMEN SPLAYING",
+          "see": "A paraspinal posterior mass (neuroblastoma in young children, ganglioneuroma in older) that splays ribs and may widen neural foramina; calcification supports neuroblastoma.",
+          "why": "Arises from sympathetic chain / nerve roots running alongside the spine.",
+          "discriminator": "Posterior compartment + bony remodeling; check for intraspinal ('dumbbell') extension on MRI.",
+          "next": "MRI for cord/foraminal extension; urine catecholamines; MIBG."
+        }
+      ],
+      "contrasts": [
+        {"pair": "Anterior vs posterior", "key": "Compartment first: anterior = the 4 Ts (lymphoma most common malignant); posterior = neurogenic (neuroblastoma/ganglioneuroma) with bony remodeling."}
+      ]
+    },
+    {
+      "id": "gu",
+      "name": "Genitourinary",
+      "presentation": "Febrile UTI workup / antenatal hydronephrosis / poor stream in a boy",
+      "axis": "VCUG is the workhorse for reflux and outlet anatomy; ultrasound screens the upper tracts.",
+      "entities": [
+        {
+          "dx": "Vesicoureteral reflux",
+          "sign": "VCUG REFLUX GRADING (I-V)",
+          "see": "VCUG: contrast refluxing up the ureter; higher grades show a dilated, tortuous ureter and blunted/clubbed calyces.",
+          "why": "An incompetent ureterovesical junction lets bladder urine reflux upward, exposing the kidney to infected urine.",
+          "discriminator": "Worked up after febrile UTI; grade drives management.",
+          "next": "Renal-bladder US + VCUG; prophylaxis vs surgery by grade."
+        },
+        {
+          "dx": "Posterior urethral valves",
+          "sign": "KEYHOLE SIGN",
+          "see": "VCUG in a boy: dilated posterior urethra above the obstructing valve plus a thick trabeculated bladder - together forming a 'keyhole'; bilateral hydroureteronephrosis on US.",
+          "why": "Obstructing membranous valves in the posterior urethra cause back-pressure that dilates the urethra and bladder and damages the kidneys.",
+          "discriminator": "Male infant, poor urinary stream, palpable bladder, antenatal bilateral hydronephrosis.",
+          "next": "Renal US + VCUG; relieve obstruction (catheter then valve ablation)."
+        }
+      ],
+      "contrasts": [
+        {"pair": "Why VCUG", "key": "Ultrasound shows the consequence (hydronephrosis); VCUG shows the mechanism (reflux grade or the obstructing valve)."}
+      ]
+    },
+    {
+      "id": "hematology",
+      "name": "Hematologic / marrow",
+      "presentation": "Known/suspected hemoglobinopathy with bony findings",
+      "axis": "Chronic marrow expansion and infarction leave signature bone changes; recognize them as downstream of the underlying disease.",
+      "entities": [
+        {
+          "dx": "Thalassemia major",
+          "sign": "HAIR-ON-END SKULL",
+          "see": "Widened diploic space with vertical 'hair-on-end' / crew-cut spiculation of the skull; expanded marrow spaces elsewhere; 'rodent facies' from maxillary marrow expansion.",
+          "why": "Chronic anemia drives massive compensatory marrow hyperplasia that expands the diploic space and orients trabeculae vertically.",
+          "discriminator": "Chronic transfusion-dependent anemia; marrow-expansion pattern rather than focal lesion.",
+          "next": "Clinical/lab diagnosis; imaging supports chronicity and complications."
+        },
+        {
+          "dx": "Sickle cell disease",
+          "sign": "H-SHAPED VERTEBRAE",
+          "see": "Central endplate depressions giving 'H-shaped' / fish-mouth vertebrae; avascular necrosis of femoral/humeral heads; dactylitis (hand-foot syndrome) in infants; small calcified spleen (autosplenectomy).",
+          "why": "Microvascular occlusion infarcts the central vertebral endplate (its blood supply) -> the squared-off central depression; repeated infarction drives AVN and autosplenectomy.",
+          "discriminator": "Vaso-occlusive pattern - infarction signs across multiple bones; contrast with thalassemia's marrow-EXPANSION pattern.",
+          "next": "Recognize complications (acute chest, AVN, stroke) and image accordingly."
+        }
+      ],
+      "contrasts": [
+        {"pair": "Thalassemia vs sickle bone", "key": "Mechanism splits them: thalassemia = marrow EXPANSION (hair-on-end, rodent facies); sickle cell = INFARCTION (H-vertebrae, AVN, autosplenectomy)."}
+      ]
+    }
+  ]
+};
+</script>
+<script>
+(function(){
+  "use strict";
+  const sys = DATA.systems;
+  const conf = {};
+  const ekey = (s,i)=> s+"::"+i;
+  let mode = "study", active = sys[0].id, query = "", shakyOnly = false;
+
+  const $study=document.getElementById("study"), $drill=document.getElementById("drill"),
+        $stat=document.getElementById("stat"), $search=document.getElementById("search"),
+        $shaky=document.getElementById("shaky-only");
+
+  /* render the step-wedge marks */
+  function buildWedge(el,steps){
+    if(!el) return; let h="";
+    for(let i=0;i<steps;i++){const l=Math.round(238 - i*(214/(steps-1)));h+=`<i style="background:rgb(${l},${l-3},${l-9})"></i>`;}
+    el.innerHTML=h;
+  }
+  buildWedge(document.getElementById("wedge-lg"),7);
+
+  function entityMatches(s,e,idx){
+    if(shakyOnly && conf[ekey(s.id,idx)]!=="shaky") return false;
+    if(!query) return true;
+    return (e.dx+" "+e.sign+" "+e.see+" "+e.why+" "+e.discriminator).toLowerCase().includes(query);
+  }
+  const systemVisibleCount=s=>s.entities.filter((e,i)=>entityMatches(s,e,i)).length;
+
+  function renderStudy(){
+    const vis=sys.filter(s=>!((query||shakyOnly)&&systemVisibleCount(s)===0));
+    if((query||shakyOnly)&&vis.length&&!vis.find(s=>s.id===active)) active=vis[0].id;
+    const cur=sys.find(s=>s.id===active)||sys[0];
+
+    let q='<div class="q-label">Presentations</div>';
+    vis.forEach(s=>{
+      const n=(query||shakyOnly)?systemVisibleCount(s):s.entities.length;
+      q+=`<button class="q-item" data-sys="${s.id}" aria-current="${s.id===cur.id}">
+        <span class="qn">${s.name}</span>
+        <span class="qc">${n} dx${(query||shakyOnly)?" matched":""}</span></button>`;
+    });
+    if(!vis.length) q+='<div class="empty">No matches. Clear the search or the shaky filter.</div>';
+
+    let v="";
+    if(vis.length){
+      const ents=cur.entities.map((e,i)=>({e,i})).filter(o=>entityMatches(cur,o.e,o.i));
+      v+=`<div class="pres-head"><div class="eyebrow">Presentation</div>
+        <h2>${cur.name}</h2><div class="scenario">${cur.presentation}</div></div>`;
+      v+=`<div class="axis"><b>How to approach it</b>${cur.axis}</div><div class="films">`;
+      ents.forEach(({e,i})=>{
+        const k=ekey(cur.id,i), tag=conf[k]?" tag-"+conf[k]:"";
+        v+=`<article class="film${tag}" data-key="${k}">
+          <div class="strip" data-toggle="${k}" role="button" tabindex="0" aria-expanded="false">
+            <div><div class="dx">${e.dx}</div><div class="hint">Recall the sign &amp; why &mdash; then read the film</div></div>
+            <button class="read-btn" type="button" data-toggle="${k}">Read film</button></div>
+          <div class="panel"><div class="panel-in"><div class="panel-pad">
+            <div class="sign"><span class="tag">SIGN</span><span>${e.sign}</span></div>
+            <div class="row"><div class="k">What you see</div><div class="v">${e.see}</div></div>
+            <div class="row why"><div class="k">Why the sign appears</div><div class="v">${e.why}</div></div>
+            <div class="row disc"><div class="k">Discriminator</div><div class="v">${e.discriminator}</div></div>
+            <div class="row next"><div class="k">Next step</div><div class="v">${e.next}</div></div>
+            <div class="conf"><span>RATE:</span>
+              <button class="know" data-conf="know" data-k="${k}" aria-pressed="${conf[k]==='know'}">Got it</button>
+              <button class="shaky" data-conf="shaky" data-k="${k}" aria-pressed="${conf[k]==='shaky'}">Shaky</button>
+            </div></div></div></div></article>`;
+      });
+      v+='</div>';
+      if(!(query||shakyOnly)&&cur.contrasts&&cur.contrasts.length){
+        v+='<div class="contrasts"><h3><span class="wedge sm" data-wedge="4"></span>Discrimination drills</h3>';
+        cur.contrasts.forEach(c=>{v+=`<div class="contrast"><div class="pair">${c.pair}</div><div class="key">${c.key}</div></div>`;});
+        v+='</div>';
+      }
+    }
+    $study.innerHTML=`<nav class="queue">${q}</nav><div class="viewer">${v}</div>`;
+    $study.querySelectorAll('[data-wedge]').forEach(el=>buildWedge(el,+el.dataset.wedge));
+    bindStudy();
+  }
+
+  function bindStudy(){
+    $study.querySelectorAll('[data-sys]').forEach(b=>b.addEventListener('click',()=>{
+      active=b.dataset.sys;renderStudy();
+      const vw=document.querySelector('.viewer'); if(vw) vw.scrollIntoView({block:'start',behavior:'smooth'});
+    }));
+    const toggle=k=>{
+      const film=$study.querySelector(`.film[data-key="${CSS.escape(k)}"]`); if(!film)return;
+      const lit=film.classList.toggle('lit');
+      film.querySelectorAll('[aria-expanded]').forEach(x=>x.setAttribute('aria-expanded',lit));
+    };
+    $study.querySelectorAll('[data-toggle]').forEach(el=>{
+      el.addEventListener('click',ev=>{ev.stopPropagation();toggle(el.dataset.toggle);});
+      if(el.classList.contains('strip'))
+        el.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();toggle(el.dataset.toggle);}});
+    });
+    $study.querySelectorAll('[data-conf]').forEach(b=>b.addEventListener('click',ev=>{
+      ev.stopPropagation();
+      const k=b.dataset.k,val=b.dataset.conf;
+      conf[k]=(conf[k]===val)?undefined:val;
+      const film=$study.querySelector(`.film[data-key="${CSS.escape(k)}"]`);
+      film.classList.remove('tag-know','tag-shaky'); if(conf[k])film.classList.add('tag-'+conf[k]);
+      film.querySelectorAll('[data-conf]').forEach(x=>x.setAttribute('aria-pressed',conf[k]===x.dataset.conf));
+      updateStat();
+    }));
+  }
+
+  /* ---- drill ---- */
+  let drillState=null; const allEnts=[];
+  sys.forEach(s=>s.entities.forEach((e,i)=>allEnts.push({s,e,i})));
+  function pick(arr,n,exclude){
+    const pool=arr.filter(x=>x!==exclude);
+    for(let i=pool.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[pool[i],pool[j]]=[pool[j],pool[i]];}
+    return pool.slice(0,n);
+  }
+  function newQuestion(){
+    const item=allEnts[(Math.random()*allEnts.length)|0];
+    let distract=pick(item.s.entities.filter(e=>e!==item.e),3,null).map(e=>e.dx);
+    if(distract.length<3){
+      const more=pick(allEnts.map(x=>x.e),6,item.e).map(e=>e.dx).filter(d=>d!==item.e.dx&&!distract.includes(d));
+      distract=distract.concat(more).slice(0,3);
+    }
+    const fmt=Math.random()<0.5?"sign2dx":"see2dx";
+    let ask,stem;
+    if(fmt==="sign2dx"){ask="Name the diagnosis from the sign";stem='“'+item.e.sign+'”';}
+    else{ask="Name the diagnosis from the film";stem=item.e.see;}
+    drillState={item,opts:pick([item.e.dx,...distract],4,null),answer:item.e.dx,ask,stem,ctx:item.s.presentation,answered:false};
+    renderDrill();
+  }
+  let score=0,total=0,streak=0,best=0;
+  function renderDrill(){
+    if(!drillState){$drill.innerHTML='<div class="drill-empty">Loading…</div>';return;}
+    const d=drillState,e=d.item.e;
+    let html=`<div class="drill-top">
+        <div class="score">Score <b>${score}/${total}</b></div>
+        <div class="streak">Streak <b>${streak}</b>${best>1?` &middot; best ${best}`:''}</div></div>
+      <div class="qcard"><div class="ask">${d.ask}</div>
+        <div class="stem">${d.stem}</div>
+        <div class="ctx">Clinical context: ${d.ctx}</div><div class="opts">`;
+    d.opts.forEach(o=>{html+=`<button class="opt" data-opt="${encodeURIComponent(o)}">${o}<span class="mark"></span></button>`;});
+    html+=`</div><div class="explain" id="explain">
+          <div class="why"><div class="k">Why — ${e.sign}</div>${e.why}</div>
+          <div class="where">Presentation: ${d.item.s.name} &nbsp;|&nbsp; Discriminator: ${e.discriminator}</div></div>
+        <button class="next-q" id="next-q" style="display:none">Next film &rarr;</button></div>`;
+    $drill.innerHTML=html;
+    $drill.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>answer(b)));
+    const nq=document.getElementById('next-q'); if(nq)nq.addEventListener('click',newQuestion);
+  }
+  function answer(btn){
+    if(drillState.answered)return; drillState.answered=true; total++;
+    const chosen=decodeURIComponent(btn.dataset.opt), correct=chosen===drillState.answer;
+    if(correct){score++;streak++;best=Math.max(best,streak);}else{streak=0;}
+    $drill.querySelectorAll('.opt').forEach(b=>{
+      b.disabled=true; const val=decodeURIComponent(b.dataset.opt);
+      if(val===drillState.answer){b.classList.add('correct');b.querySelector('.mark').textContent='✓ correct';}
+      else if(b===btn){b.classList.add('wrong');b.querySelector('.mark').textContent='✗';}
+    });
+    document.getElementById('explain').classList.add('show');
+    document.getElementById('next-q').style.display='block';
+    updateStat();
+  }
+
+  function updateStat(){
+    const tagged=Object.values(conf).filter(Boolean).length,
+          shaky=Object.values(conf).filter(v=>v==='shaky').length, totalEnt=allEnts.length;
+    if(mode==="study")
+      $stat.innerHTML=`<span><b>${totalEnt}</b> differentials</span>`+(tagged?`<span><b>${tagged}</b> rated &middot; ${shaky} shaky</span>`:'');
+    else
+      $stat.innerHTML=total?`<span>accuracy <b>${Math.round(100*score/total)}%</b></span>`:`<span><b>${totalEnt}</b> in rotation</span>`;
+  }
+  function setMode(m){
+    mode=m;
+    document.getElementById('mode-study').setAttribute('aria-pressed',m==='study');
+    document.getElementById('mode-drill').setAttribute('aria-pressed',m==='drill');
+    const sc=m==='study';
+    document.getElementById('search-wrap').style.display=sc?'':'none';
+    document.getElementById('shaky-wrap').style.display=sc?'':'none';
+    $study.hidden=m!=='study'; $drill.hidden=m!=='drill';
+    if(m==='study')renderStudy(); else {if(!drillState)newQuestion();else renderDrill();}
+    updateStat();
+  }
+  document.getElementById('mode-study').addEventListener('click',()=>setMode('study'));
+  document.getElementById('mode-drill').addEventListener('click',()=>setMode('drill'));
+  $search.addEventListener('input',()=>{query=$search.value.trim().toLowerCase();renderStudy();});
+  $shaky.addEventListener('change',()=>{shakyOnly=$shaky.checked;renderStudy();});
+
+  renderStudy(); updateStat();
+})();
+</script>
+</body>
+</html>
